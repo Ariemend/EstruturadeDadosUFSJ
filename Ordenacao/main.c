@@ -24,7 +24,7 @@ static void shell_wrapper(Tabela* t){
 }
 
 static void quick_wrapper(Tabela* t){
-    Quick_Sort(t);
+    Quick_Sort(t,0,t->tamanho - 1);
 }
 
 static void heap_wrapper(Tabela* t){

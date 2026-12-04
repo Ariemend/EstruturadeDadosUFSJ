@@ -67,3 +67,80 @@ void Quick_Sort(Tabela* tabela,int inicio,int final){
         Quick_Sort(tabela,inicio, pivo - 1);
     }
 }
+
+void heapify(Tabela* tabela, int n,int i){
+    int esquerda = 2*i + 1;
+    int direita = 2*i + 2;
+    int maior = i;
+
+    if(esquerda < n && tabela->elemento[esquerda] > tabela->elemento[maior]){
+        maior = esquerda;
+    }
+    if(direita < n && tabela->elemento[direita] > tabela->elemento[maior]){
+        maior = direita;
+    }
+    if(tabela->elemento[maior] != tabela->elemento[i]){
+        int aux = tabela->elemento[maior];
+        tabela->elemento[maior] = tabela->elemento[i];
+        tabela->elemento[i] = aux;
+        heapify(tabela,n,maior);
+    }
+
+}
+
+void Heap_Sort(Tabela* tabela){
+    for(int i = tabela->tamanho / 2 - 1; i >= 0; i--){
+        heapify(tabela,tabela->tamanho,i);
+    }
+    for(int i = tabela->tamanho - 1; i > 0; i--){
+        int aux = tabela->elemento[i];
+        tabela->elemento[i] = tabela->elemento[0];
+        tabela->elemento[0] = aux;
+
+        heapify(tabela,i,0);
+    }
+}
+
+void merge(Tabela* tabela, int esq, int meio, int dir){
+    // Parte de copiar os dados dos sub-arranjos para não perde-los
+    int n1 = meio - esq + 1;
+    int n2 = dir - meio;
+    int L[n1], R[n2];
+    for(int i = 0; i < n1; i++){
+        L[i] = tabela->elemento[esq + i];
+    }
+    for(int i = 0; i < n2; i++){
+        R[i] = tabela->elemento[meio + 1 + i];
+    }
+    // Parte de juntar os sub-arranjos no arranjo principal
+    int i = 0, j = 0, k = esq;
+    while(i < n1 && j < n2){
+        if(L[i] <= R[j]){
+            tabela->elemento[k] = L[i];
+            i++;
+        }else{
+            tabela->elemento[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+    while(i < n1){
+        tabela->elemento[k] = L[i];
+        i++;
+        k++;
+    }
+        while(j < n2){
+        tabela->elemento[k] = R[j];
+        j++;
+        k++;
+    }
+}
+void Merge_Sort(Tabela* tabela, int esq, int dir){
+    if(esq < dir){
+        int meio = (esq + dir) / 2;
+
+        Merge_Sort(tabela,esq,meio);
+        Merge_Sort(tabela,meio + 1,dir);
+        merge(tabela,esq,meio,dir);
+    }
+}
